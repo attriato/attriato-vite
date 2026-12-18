@@ -44,11 +44,6 @@ export default function ResourceArticle({ topicId }) {
     );
   }
 
-  const featuredVideo = topic.videos[question.video];
-  const additionalVideo = topic.videos.find(
-    (video) => video.creator !== featuredVideo.creator,
-  );
-  const videos = [featuredVideo, additionalVideo].filter(Boolean);
   const sources = [...question.sources, ...(topic.relatedSources || [])];
 
   return (
@@ -107,7 +102,7 @@ export default function ResourceArticle({ topicId }) {
               complementary explanations of {topic.shortName}.
             </p>
             <div className="grid grid-2 resource-embedded-videos">
-              {videos.map((video) => (
+              {question.videos.map((video) => (
                 <div className="resource-embedded-video" key={video.videoId}>
                   <iframe
                     src={`https://www.youtube-nocookie.com/embed/${video.videoId}`}

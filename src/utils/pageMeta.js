@@ -28,12 +28,6 @@ const resourceArticleSchemas = RESOURCE_TOPICS.flatMap((topic) =>
     const path = `${topic.path}/${slugifyResourceQuestion(question.question)}`;
     const article = RESOURCE_ARTICLE_CONTENT[question.question];
     const canonicalUrl = `https://www.attriato.com${path}`;
-    const featuredVideo = topic.videos[question.video];
-    const additionalVideo = topic.videos.find(
-      (video) => video.creator !== featuredVideo.creator,
-    );
-    const videos = [featuredVideo, additionalVideo].filter(Boolean);
-
     return [
       path,
       {
@@ -66,7 +60,7 @@ const resourceArticleSchemas = RESOURCE_TOPICS.flatMap((topic) =>
               name: "Attriato",
               url: "https://www.attriato.com/",
             },
-            video: videos.map((video) => ({
+            video: question.videos.map((video) => ({
               "@type": "VideoObject",
               name: video.title,
               description: `${video.title} by ${video.creator}, embedded from YouTube.`,

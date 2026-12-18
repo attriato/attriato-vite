@@ -1,4 +1,5 @@
 import { GENERATED_RESOURCE_ARTICLES } from "./generatedResourceArticles.js";
+import { RESOURCE_ARTICLE_VIDEOS } from "./resourceArticleVideos.js";
 
 const BASE_RESOURCE_TOPICS = [
   {
@@ -50,7 +51,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Analytics Mania: GA4 events not showing up in reports", "https://www.analyticsmania.com/post/google-analytics-4-events-not-showing-up-in-reports/"],
           ["Google Analytics Community: Website not tracking sales", "https://support.google.com/analytics/thread/481683615/i-need-help-with-figuring-out-why-my-website-isnt-tracking-sales?hl=en"],
         ],
-        video: 0,
       },
       {
         question: "How do I install Google Analytics on my website?",
@@ -60,7 +60,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Set up Analytics for a website", "https://support.google.com/analytics/answer/9304153?hl=en"],
           ["Analytics Mania: Track events with GA4 and GTM", "https://www.analyticsmania.com/post/how-to-track-events-with-google-analytics-4-and-google-tag-manager/"],
         ],
-        video: 3,
       },
       {
         question: "What is the difference between an event and a key event?",
@@ -70,7 +69,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: About events", "https://support.google.com/analytics/answer/9322688?hl=en"],
           ["Analytics Mania: Track events with GA4 and GTM", "https://www.analyticsmania.com/post/how-to-track-events-with-google-analytics-4-and-google-tag-manager/"],
         ],
-        video: 0,
       },
       {
         question: "How can I test whether GA4 is collecting the right data?",
@@ -81,7 +79,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Analytics Mania: GA4 events not showing up in reports", "https://www.analyticsmania.com/post/google-analytics-4-events-not-showing-up-in-reports/"],
           ["Google Analytics Community: Realtime user snapshot is blank", "https://support.google.com/analytics/thread/481694069/ga4-realtime-user-snapshot-is-blank-despite-active-users-api-returns-http-500-error-code-101?hl=en"],
         ],
-        video: 0,
       },
       {
         question: "Why do GA4 and Universal Analytics report different numbers?",
@@ -91,7 +88,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Introducing Google Analytics", "https://support.google.com/analytics/answer/10089681?hl=en"],
           ["Analytics Mania: GA4 events not showing up in reports", "https://www.analyticsmania.com/post/google-analytics-4-events-not-showing-up-in-reports/"],
         ],
-        video: 1,
       },
       {
         question: "What does Enhanced Measurement track automatically?",
@@ -101,7 +97,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Enhanced measurement events", "https://support.google.com/analytics/answer/9216061?hl=en"],
           ["Analytics Mania: Track events with GA4 and GTM", "https://www.analyticsmania.com/post/how-to-track-events-with-google-analytics-4-and-google-tag-manager/"],
         ],
-        video: 0,
       },
       {
         question: "How do I measure visitors across multiple domains?",
@@ -111,7 +106,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Set up cross-domain measurement", "https://support.google.com/analytics/answer/10071811?hl=en"],
           ["Google Analytics Community: Website not tracking sales", "https://support.google.com/analytics/thread/481683615/i-need-help-with-figuring-out-why-my-website-isnt-tracking-sales?hl=en"],
         ],
-        video: 4,
       },
       {
         question: "Why did conversions change after adding a consent banner?",
@@ -121,7 +115,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google Analytics Community: Conversions changed after a consent rollout", "https://support.google.com/analytics/thread/481531012/ga4-google-ads-conversions-down-30-after-onetrust-consent-rollout-on-shopify?hl=en"],
           ["Simo Ahava: Basic Consent Mode guide", "https://www.simoahava.com/analytics/basic-consent-mode-the-guide/"],
         ],
-        video: 0,
       },
       {
         question: "Why does a page show as 'Page Not Found' in my reports?",
@@ -131,7 +124,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google Analytics Community: Page Not Found in top pages", "https://support.google.com/analytics/thread/481864710/how-do-i-determine-the-url-that-is-being-input-when-my-top-pages-screens-says-page-not-found?hl=en"],
           ["Google: About events and page views", "https://support.google.com/analytics/answer/9322688?hl=en"],
         ],
-        video: 2,
       },
       {
         question: "How do I mark an event as a key event?",
@@ -141,7 +133,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: About events", "https://support.google.com/analytics/answer/9322688?hl=en"],
           ["Google Analytics Community: Conversions changed after a consent rollout", "https://support.google.com/analytics/thread/481531012/ga4-google-ads-conversions-down-30-after-onetrust-consent-rollout-on-shopify?hl=en"],
         ],
-        video: 2,
       },
     ],
   },
@@ -188,7 +179,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Create a Tag Manager account and container", "https://support.google.com/tagmanager/answer/14842164?hl=en"],
           ["Analytics Mania: Google Tag Manager beginner course", "https://www.youtube.com/watch?v=JeFPvUehQ-E"],
         ],
-        video: 3,
       },
       {
         question: "Why isn't my tag firing?",
@@ -200,7 +190,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Simo Ahava: Basic Consent Mode guide", "https://www.simoahava.com/analytics/basic-consent-mode-the-guide/"],
           ["Tag Manager Community: Tag Assistant reports no hits", "https://support.google.com/tagmanager/thread/480648729/ga4-tag-fires-in-tag-assistant-on-blogger-but-hits-sent-shows-no-hits-were-sent-by-this-tag?hl=en"],
         ],
-        video: 2,
       },
       {
         question: "What are tags, triggers, and variables?",
@@ -211,7 +200,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Simo Ahava: The Data Layer", "https://www.simoahava.com/analytics/data-layer/"],
           ["Simo Ahava: Settings variables for GA4 in GTM", "https://www.simoahava.com/analytics/settings-variables-for-ga4-in-google-tag-manager/"],
         ],
-        video: 0,
       },
       {
         question: "Should I publish a container as soon as I finish editing?",
@@ -222,7 +210,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Publish, versions, and approvals", "https://support.google.com/tagmanager/answer/6107163?hl=en"],
           ["Simo Ahava: Automatically generate version information in GTM", "https://www.simoahava.com/gtmtips/automatically-generate-version-information-in-gtm/"],
         ],
-        video: 1,
       },
       {
         question: "What should I check if Tag Assistant won't connect?",
@@ -232,7 +219,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Preview and debug containers", "https://support.google.com/tagmanager/answer/6107056?hl=en"],
           ["Analytics Mania: Fix GTM Preview Mode problems", "https://www.analyticsmania.com/post/google-tag-manager-preview-mode-not-working/"],
         ],
-        video: 2,
       },
       {
         question: "What is the data layer, and when should I use it?",
@@ -242,7 +228,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Tag Manager help", "https://support.google.com/tagmanager/?hl=en"],
           ["Simo Ahava: The Data Layer", "https://www.simoahava.com/analytics/data-layer/"],
         ],
-        video: 0,
       },
       {
         question: "Can consent settings prevent a tag from firing?",
@@ -252,7 +237,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Tag Manager help", "https://support.google.com/tagmanager/?hl=en"],
           ["Simo Ahava: Basic Consent Mode guide", "https://www.simoahava.com/analytics/basic-consent-mode-the-guide/"],
         ],
-        video: 1,
       },
       {
         question: "How do I give a teammate access to a GTM container?",
@@ -262,7 +246,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Add or remove users in Tag Manager", "https://support.google.com/tagmanager/answer/6107011?hl=en"],
           ["Tag Manager Community", "https://support.google.com/tagmanager/threads"],
         ],
-        video: 0,
       },
       {
         question: "How do I configure GA4 event parameters in GTM?",
@@ -272,7 +255,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Google tag settings variables", "https://support.google.com/tagmanager/answer/13438166?hl=en"],
           ["Simo Ahava: Settings variables for GA4 in GTM", "https://www.simoahava.com/analytics/settings-variables-for-ga4-in-google-tag-manager/"],
         ],
-        video: 1,
       },
       {
         question: "How do I restore a previous container version?",
@@ -282,7 +264,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Publish, versions, and approvals", "https://support.google.com/tagmanager/answer/6107163?hl=en"],
           ["Simo Ahava: Automatically generate version information in GTM", "https://www.simoahava.com/gtmtips/automatically-generate-version-information-in-gtm/"],
         ],
-        video: 1,
       },
     ],
   },
@@ -335,7 +316,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Data Studio quick start guide", "https://docs.cloud.google.com/data-studio/quick-start-guide.md.txt"],
           ["Google: About data sources", "https://docs.cloud.google.com/data-studio/data-source.md.txt"],
         ],
-        video: 0,
       },
       {
         question: "Why can't a teammate edit my report?",
@@ -345,7 +325,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Data Studio quick start guide", "https://docs.cloud.google.com/data-studio/quick-start-guide.md.txt"],
           ["Google Data Studio documentation", "https://docs.cloud.google.com/data-studio"],
         ],
-        video: 1,
       },
       {
         question: "What is the difference between an embedded and reusable data source?",
@@ -355,7 +334,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: About data sources", "https://docs.cloud.google.com/data-studio/data-source.md.txt"],
           ["Google Data Studio documentation", "https://docs.cloud.google.com/data-studio"],
         ],
-        video: 1,
       },
       {
         question: "How do I create a calculated field?",
@@ -365,7 +343,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: About calculated fields", "https://docs.cloud.google.com/data-studio/about-calculated-fields.md.txt"],
           ["Google: Function list", "https://docs.cloud.google.com/data-studio/function-list.md.txt"],
         ],
-        video: 3,
       },
       {
         question: "How can I combine data from two sources?",
@@ -375,7 +352,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google Data Studio documentation", "https://docs.cloud.google.com/data-studio"],
           ["Google: About data sources", "https://docs.cloud.google.com/data-studio/data-source.md.txt"],
         ],
-        video: 1,
       },
       {
         question: "How do I add a date range or filter control?",
@@ -385,7 +361,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Data Studio quick start guide", "https://docs.cloud.google.com/data-studio/quick-start-guide.md.txt"],
           ["Google Data Studio documentation", "https://docs.cloud.google.com/data-studio"],
         ],
-        video: 0,
       },
       {
         question: "Why is my report showing stale or missing data?",
@@ -395,7 +370,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: About data sources", "https://docs.cloud.google.com/data-studio/data-source.md.txt"],
           ["Google Data Studio documentation", "https://docs.cloud.google.com/data-studio"],
         ],
-        video: 2,
       },
       {
         question: "How do I share or export a Looker Studio report?",
@@ -405,7 +379,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Data Studio quick start guide", "https://docs.cloud.google.com/data-studio/quick-start-guide.md.txt"],
           ["Google Data Studio documentation", "https://docs.cloud.google.com/data-studio"],
         ],
-        video: 1,
       },
       {
         question: "How do I copy a report template without changing the original?",
@@ -415,7 +388,6 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Data Studio quick start guide", "https://docs.cloud.google.com/data-studio/quick-start-guide.md.txt"],
           ["Google: About data sources", "https://docs.cloud.google.com/data-studio/data-source.md.txt"],
         ],
-        video: 0,
       },
       {
         question: "Which Google Analytics data can I use in Looker Studio?",
@@ -425,27 +397,75 @@ const BASE_RESOURCE_TOPICS = [
           ["Google: Data Studio quick start guide", "https://docs.cloud.google.com/data-studio/quick-start-guide.md.txt"],
           ["Google Data Studio documentation", "https://docs.cloud.google.com/data-studio"],
         ],
-        video: 2,
       },
     ],
   },
 ];
 
+function assertArticleVideos(question, videos) {
+  if (!Array.isArray(videos) || videos.length < 2) {
+    throw new Error(`Missing multiple-channel video recommendations for: ${question}`);
+  }
+
+  const videoIds = new Set();
+  const channels = new Set();
+
+  for (const video of videos) {
+    if (
+      !video.title ||
+      !video.creator ||
+      !video.channelUrl ||
+      !/^[A-Za-z0-9_-]{11}$/.test(video.videoId || "") ||
+      videoIds.has(video.videoId) ||
+      channels.has(video.channelUrl.toLowerCase())
+    ) {
+      throw new Error(`Invalid or duplicate video recommendations for: ${question}`);
+    }
+
+    videoIds.add(video.videoId);
+    channels.add(video.channelUrl.toLowerCase());
+  }
+
+  return videos;
+}
+
 export function mergeGeneratedResourceArticles(topics, articles) {
-  return topics.map((topic) => ({
+  const mergedTopics = topics.map((topic) => ({
     ...topic,
     questions: [
-      ...topic.questions,
+      ...topic.questions.map((question) => ({
+        ...question,
+        videos: assertArticleVideos(
+          question.question,
+          RESOURCE_ARTICLE_VIDEOS[question.question],
+        ),
+      })),
       ...articles.filter((article) => article.topicId === topic.id).map(
-        ({ question, answer, sources, video }) => ({
+        ({ question, answer, sources, videos }) => ({
           question,
           answer,
           sources,
-          video,
+          videos: assertArticleVideos(question, videos),
         }),
       ),
     ],
   }));
+
+  const usedVideoIds = new Set();
+
+  for (const topic of mergedTopics) {
+    for (const question of topic.questions) {
+      for (const video of question.videos) {
+        if (usedVideoIds.has(video.videoId)) {
+          throw new Error(`A video is assigned to multiple articles: ${video.videoId}`);
+        }
+
+        usedVideoIds.add(video.videoId);
+      }
+    }
+  }
+
+  return mergedTopics;
 }
 
 export const RESOURCE_TOPICS = mergeGeneratedResourceArticles(

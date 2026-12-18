@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { GENERATED_RESOURCE_ARTICLES } from "../src/data/generatedResourceArticles.js";
 import { RESOURCE_TOPICS } from "../src/data/resourceTopics.js";
 import { slugifyResourceQuestion } from "../src/data/resourceArticles.js";
+import { findUniqueRelatedVideos } from "./youtube-video-search.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE_URL = "https://www.attriato.com";
@@ -42,7 +43,6 @@ const ARTICLE_SCHEMA = {
     "steps",
     "checks",
     "sources",
-    "video",
   ],
   properties: {
     question: { type: "string" },
@@ -63,7 +63,6 @@ const ARTICLE_SCHEMA = {
         },
       },
     },
-    video: { type: "integer" },
   },
 };
 
@@ -222,14 +221,6 @@ export function validateArticle(topic, article, existingSlugs) {
     throw new Error(`${topic.name}: include Google and third-party citations.`);
   }
 
-  if (
-    !Number.isInteger(article.video) ||
-    !topic.videos[article.video] ||
-    !topic.videos.some((video) => video.creator !== topic.videos[article.video].creator)
-  ) {
-    throw new Error(`${topic.name}: choose a video index with a second channel available.`);
-  }
-
   return {
     question,
     answer: article.answer.trim(),
@@ -241,7 +232,6 @@ export function validateArticle(topic, article, existingSlugs) {
       source.label.trim(),
       sources[index].url.href,
     ]),
-    video: article.video,
   };
 }
 
@@ -268,11 +258,6 @@ async function generateArticle(topic, existingQuestions) {
             task: `Create exactly one new ${topic.shortName} FAQ article for the Attriato support library.`,
             topic: topic.name,
             existingQuestions,
-            availableVideos: topic.videos.map((video, index) => ({
-              index,
-              title: video.title,
-              channel: video.creator,
-            })),
             requirements: {
               novelty:
                 "Choose a useful question not already covered by, or substantially overlapping, the existing questions.",
@@ -284,8 +269,6 @@ async function generateArticle(topic, existingQuestions) {
               checks: "Provide at least two troubleshooting, safety, or implementation checks.",
               sources:
                 "Return 2-4 real, directly relevant HTTPS URLs: at least one official Google page and at least one independent article. Do not invent URLs; use the web search results.",
-              video:
-                "Select the index of the most relevant video from availableVideos. The page will add another existing video from a different channel.",
             },
           }),
         },
@@ -433,6 +416,13 @@ async function main() {
   );
   const existingSlugs = new Set(existingQuestions.map((question) => slugifyResourceQuestion(question)));
   const generated = [];
+  const usedVideoIds = new Set(
+    RESOURCE_TOPICS.flatMap((topic) =>
+      topic.questions.flatMap((question) =>
+        question.videos.map((video) => video.videoId),
+      ),
+    ),
+  );
 
   for (const topic of RESOURCE_TOPICS) {
     console.log(`Researching a new ${topic.shortName} support guide.`);
@@ -457,7 +447,7 @@ async function main() {
         checks: article.checks,
       },
       sources: article.sources,
-      video: article.video,
+      videos: await findUniqueRelatedVideos(topic, article.question, usedVideoIds),
     });
   }
 
