@@ -2,6 +2,110 @@
  * Page metadata and schema definitions
  * Separated for better code splitting and lazy loading
  */
+import { RESOURCE_TOPICS } from "../data/resourceTopics.js";
+import {
+  RESOURCE_ARTICLE_CONTENT,
+  slugifyResourceQuestion,
+} from "../data/resourceArticles.js";
+
+const resourceArticlePages = RESOURCE_TOPICS.flatMap((topic) =>
+  topic.questions.map((question) => {
+    const path = `${topic.path}/${slugifyResourceQuestion(question.question)}`;
+    const article = RESOURCE_ARTICLE_CONTENT[question.question];
+
+    return [
+      path,
+      {
+        title: `${question.question} | ${topic.shortName} Guide | Attriato`,
+        description: article.summary,
+      },
+    ];
+  }),
+);
+
+const resourceArticleSchemas = RESOURCE_TOPICS.flatMap((topic) =>
+  topic.questions.map((question) => {
+    const path = `${topic.path}/${slugifyResourceQuestion(question.question)}`;
+    const article = RESOURCE_ARTICLE_CONTENT[question.question];
+    const canonicalUrl = `https://www.attriato.com${path}`;
+    const featuredVideo = topic.videos[question.video];
+    const additionalVideo = topic.videos.find(
+      (video) => video.creator !== featuredVideo.creator,
+    );
+    const videos = [featuredVideo, additionalVideo].filter(Boolean);
+
+    return [
+      path,
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            headline: question.question,
+            description: article.summary,
+            articleSection: topic.name,
+            articleBody: [
+              question.answer,
+              article.overview,
+              ...article.steps,
+              ...article.checks,
+            ].join(" "),
+            citation: [
+              ...question.sources.map(([, sourceUrl]) => sourceUrl),
+              ...(topic.relatedSources || []).map(([, sourceUrl]) => sourceUrl),
+            ],
+            mainEntityOfPage: canonicalUrl,
+            url: canonicalUrl,
+            author: {
+              "@type": "Organization",
+              name: "Attriato",
+              url: "https://www.attriato.com/",
+            },
+            publisher: {
+              "@type": "Organization",
+              name: "Attriato",
+              url: "https://www.attriato.com/",
+            },
+            video: videos.map((video) => ({
+              "@type": "VideoObject",
+              name: video.title,
+              description: `${video.title} by ${video.creator}, embedded from YouTube.`,
+              thumbnailUrl: `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`,
+              embedUrl: `https://www.youtube-nocookie.com/embed/${video.videoId}`,
+              publisher: {
+                "@type": "Organization",
+                name: video.creator,
+              },
+            })),
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Resources",
+                item: "https://www.attriato.com/resources",
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: topic.name,
+                item: `https://www.attriato.com${topic.path}`,
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: question.question,
+                item: canonicalUrl,
+              },
+            ],
+          },
+        ],
+      },
+    ];
+  }),
+);
 
 export const pageMeta = {
   "/": {
@@ -14,6 +118,21 @@ export const pageMeta = {
     description:
       "Explore Attriato's analytics services, including GA4 setup, GTM implementation, conversion tracking, and executive reporting for growth-focused teams.",
   },
+  "/resources": {
+    title: "Analytics Resources | GA4, Google Tag Manager & Looker Studio | Attriato",
+    description:
+      "Browse practical answers, Google support documentation, independent guides, and video tutorials for GA4, Google Tag Manager, and Looker Studio.",
+  },
+  ...Object.fromEntries(
+    RESOURCE_TOPICS.map((topic) => [
+      topic.path,
+      {
+        title: topic.title,
+        description: topic.description,
+      },
+    ]),
+  ),
+  ...Object.fromEntries(resourceArticlePages),
   "/about": {
     title: "About Attriato | Analytics Strategy & Measurement Experts",
     description:
@@ -71,6 +190,57 @@ export const pageSchemas = {
     description:
       "Attriato provides Google Analytics, GTM, conversion tracking, and reporting services to help businesses make better marketing decisions.",
   },
+  "/resources": {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Analytics Resources",
+    url: "https://www.attriato.com/resources",
+    description:
+      "A curated collection of support resources for Google Analytics 4, Google Tag Manager, and Looker Studio.",
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Attriato",
+      url: "https://www.attriato.com/",
+    },
+  },
+  ...Object.fromEntries(
+    RESOURCE_TOPICS.map((topic) => [
+      topic.path,
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        name: `${topic.name} FAQs and support guides`,
+        url: `https://www.attriato.com${topic.path}`,
+        description: topic.description,
+        mainEntity: topic.questions.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Resources",
+              item: "https://www.attriato.com/resources",
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: topic.name,
+              item: `https://www.attriato.com${topic.path}`,
+            },
+          ],
+        },
+      },
+    ]),
+  ),
+  ...Object.fromEntries(resourceArticleSchemas),
   "/about": {
     "@context": "https://schema.org",
     "@type": "AboutPage",

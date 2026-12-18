@@ -1,0 +1,78 @@
+name: Publish weekly resource pages
+
+on:
+  # Probe both UTC hours that can correspond to 8pm Sunday in America/Chicago.
+  schedule:
+    - cron: "*/15 1-2 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-resource-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate this week's pages
+        id: generate
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/generate-weekly-resource-pages.mjs
+
+      - name: Lint and build
+        if: steps.generate.outputs.deploy == 'true'
+        run: npm run lint && npm run build
+
+      - name: Commit generated guides
+        if: steps.generate.outputs.deploy == 'true'
+        env:
+          WEEK: ${{ steps.generate.outputs.week }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/generatedResourceArticles.js public/sitemap.xml public/llms.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Add weekly resource guides for ${WEEK}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Deploy the site
+        if: steps.generate.outputs.deploy == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
+
+      - name: Mark this week's batch as deployed
+        if: steps.generate.outputs.deploy == 'true'
+        env:
+          WEEKLY_RESOURCE_WEEK: ${{ steps.generate.outputs.week }}
+        run: node scripts/mark-weekly-resource-pages-deployed.mjs
+
+      - name: Save deployment status
+        if: steps.generate.outputs.deploy == 'true'
+        run: |
+          git add src/data/generatedResourceArticles.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Record weekly resource deployment"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

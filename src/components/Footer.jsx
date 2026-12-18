@@ -17,6 +17,7 @@ export default function Footer() {
             <ul>
               <li><Link to="/" data-gtm-id="footer-home">Home</Link></li>
               <li><Link to="/about" data-gtm-id="footer-about">About</Link></li>
+              <li><Link to="/resources" data-gtm-id="footer-resources">Resources</Link></li>
             </ul>
           </div>
           <div>

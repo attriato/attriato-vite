@@ -35,3 +35,22 @@ npm run preview    # preview the production build
 - The Worker deployment uses the repository root, `npm run build` as its build
   command, and `dist` as its asset directory. The Worker entry point is
   `worker/index.js`, which handles `/api/contact`.
+
+## Weekly resource publishing
+
+The `Publish weekly resource pages` GitHub Actions workflow researches and
+publishes one new GA4, Google Tag Manager, and Looker Studio guide each Sunday
+at 8pm America/Chicago. It updates the generated article data, sitemap, and
+`llms.txt`, then commits to the default branch and deploys the Cloudflare
+Worker. The schedule probes both UTC offsets used by Central Standard and
+Daylight Time; GitHub may delay scheduled jobs.
+
+Add these repository Actions secrets before publishing:
+
+- `OPENAI_API_KEY` — OpenAI Responses API key with web search enabled.
+- `CLOUDFLARE_API_TOKEN` — token allowed to deploy the Worker.
+- `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account that owns the Worker.
+
+`OPENAI_MODEL` is an optional repository variable; the default is
+`gpt-6.3-astra`. The workflow commits generated pages directly to the default
+branch, so GitHub Actions must have permission to write repository contents.

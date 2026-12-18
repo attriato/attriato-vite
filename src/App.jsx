@@ -8,6 +8,10 @@ import Services from "./pages/Services.jsx";
 import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
 import Privacy from "./pages/Privacy.jsx";
+import Resources from "./pages/Resources.jsx";
+import ResourceTopic from "./pages/ResourceTopic.jsx";
+import ResourceArticle from "./pages/ResourceArticle.jsx";
+import { RESOURCE_TOPICS } from "./data/resourceTopics.js";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -129,6 +133,23 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy-policy" element={<Privacy />} />
+          <Route path="/resources" element={<Resources />} />
+          <Route path="/resources/ga4" element={<ResourceTopic topicId="ga4" />} />
+          <Route
+            path="/resources/google-tag-manager"
+            element={<ResourceTopic topicId="google-tag-manager" />}
+          />
+          <Route
+            path="/resources/looker-studio"
+            element={<ResourceTopic topicId="looker-studio" />}
+          />
+          {RESOURCE_TOPICS.map((topic) => (
+            <Route
+              key={topic.id}
+              path={`${topic.path}/:questionSlug`}
+              element={<ResourceArticle topicId={topic.id} />}
+            />
+          ))}
         </Routes>
       </main>
       <Footer />

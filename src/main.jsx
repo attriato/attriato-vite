@@ -1,8 +1,13 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { HashRouter } from "react-router-dom";
+import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import "./styles.css";
+
+if (window.location.pathname === "/" && window.location.hash.startsWith("#/")) {
+  const legacyPath = window.location.hash.slice(1);
+  window.history.replaceState(null, "", `${legacyPath}${window.location.search}`);
+}
 
 const loadGoogleTagManager = () => {
   if (document.querySelector('script[src*="kuitcqem.attriato.com/gtm.js"]')) return;
@@ -29,8 +34,8 @@ if (document.readyState === "complete") {
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <HashRouter>
+    <BrowserRouter>
       <App />
-    </HashRouter>
+    </BrowserRouter>
   </React.StrictMode>
 );

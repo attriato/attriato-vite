@@ -2,24 +2,8 @@
  * Google Tag Manager utilities for flexible event tracking
  */
 
-/**
- * Strip the HashRouter "/#" segment from a URL so GTM sees clean paths
- * @param {string} url - The URL to clean
- * @returns {string} URL without the "/#" hash routing segment
- */
-const stripHashRouting = (url) => {
-  if (!url) return url;
-  return url.replace(/\/#(?=\/|$)/, "");
-};
-
-/**
- * Get the current route path, resolving HashRouter's "#" segment
- * @returns {string} Path without the "/#" hash routing segment
- */
-const getPagePath = () => {
-  const { pathname, hash } = window.location;
-  return hash ? hash.replace(/^#/, "") || "/" : pathname;
-};
+const getPagePath = () => window.location.pathname;
+const getPageLocation = () => window.location.href.split("#")[0];
 
 /**
  * Check if a URL is outbound (exits the current domain)
@@ -81,7 +65,7 @@ export const pushToDataLayer = (eventName, additionalData = {}) => {
   if (!window.dataLayer) return;
 
   const pageTitle = document.title || "";
-  const pageLocation = stripHashRouting(window.location.href);
+  const pageLocation = getPageLocation();
   const pagePath = getPagePath();
 
   window.dataLayer.push({
@@ -102,7 +86,7 @@ export const pushToDataLayer = (eventName, additionalData = {}) => {
 export const pushPageView = (pageTitle, pageLocation) => {
   pushToDataLayer("page_view", {
     "dl.page_title": pageTitle || document.title,
-    "dl.page_location": pageLocation || stripHashRouting(window.location.href),
+    "dl.page_location": pageLocation || getPageLocation(),
     "dl.page_path": getPagePath(),
   });
 };

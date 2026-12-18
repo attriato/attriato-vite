@@ -6,6 +6,49 @@ Attriato helps businesses improve GA4 implementation, GTM setup, conversion trac
 
 - [Home](https://www.attriato.com/)
 - [Services](https://www.attriato.com/services)
+- [Resources](https://www.attriato.com/resources)
+- [GA4 FAQs](https://www.attriato.com/resources/ga4)
+- [Google Tag Manager FAQs](https://www.attriato.com/resources/google-tag-manager)
+- [Looker Studio FAQs](https://www.attriato.com/resources/looker-studio)
+
+## Individual support guides
+
+### Google Analytics 4
+- [Why aren't my GA4 events showing up in reports?](https://www.attriato.com/resources/ga4/why-aren-t-my-ga4-events-showing-up-in-reports)
+- [How do I install Google Analytics on my website?](https://www.attriato.com/resources/ga4/how-do-i-install-google-analytics-on-my-website)
+- [What is the difference between an event and a key event?](https://www.attriato.com/resources/ga4/what-is-the-difference-between-an-event-and-a-key-event)
+- [How can I test whether GA4 is collecting the right data?](https://www.attriato.com/resources/ga4/how-can-i-test-whether-ga4-is-collecting-the-right-data)
+- [Why do GA4 and Universal Analytics report different numbers?](https://www.attriato.com/resources/ga4/why-do-ga4-and-universal-analytics-report-different-numbers)
+- [What does Enhanced Measurement track automatically?](https://www.attriato.com/resources/ga4/what-does-enhanced-measurement-track-automatically)
+- [How do I measure visitors across multiple domains?](https://www.attriato.com/resources/ga4/how-do-i-measure-visitors-across-multiple-domains)
+- [Why did conversions change after adding a consent banner?](https://www.attriato.com/resources/ga4/why-did-conversions-change-after-adding-a-consent-banner)
+- [Why does a page show as Page Not Found in my reports?](https://www.attriato.com/resources/ga4/why-does-a-page-show-as-page-not-found-in-my-reports)
+- [How do I mark an event as a key event?](https://www.attriato.com/resources/ga4/how-do-i-mark-an-event-as-a-key-event)
+
+### Google Tag Manager
+- [How do I get started with Google Tag Manager?](https://www.attriato.com/resources/google-tag-manager/how-do-i-get-started-with-google-tag-manager)
+- [Why isn't my tag firing?](https://www.attriato.com/resources/google-tag-manager/why-isn-t-my-tag-firing)
+- [What are tags, triggers, and variables?](https://www.attriato.com/resources/google-tag-manager/what-are-tags-triggers-and-variables)
+- [Should I publish a container as soon as I finish editing?](https://www.attriato.com/resources/google-tag-manager/should-i-publish-a-container-as-soon-as-i-finish-editing)
+- [What should I check if Tag Assistant won't connect?](https://www.attriato.com/resources/google-tag-manager/what-should-i-check-if-tag-assistant-won-t-connect)
+- [What is the data layer, and when should I use it?](https://www.attriato.com/resources/google-tag-manager/what-is-the-data-layer-and-when-should-i-use-it)
+- [Can consent settings prevent a tag from firing?](https://www.attriato.com/resources/google-tag-manager/can-consent-settings-prevent-a-tag-from-firing)
+- [How do I give a teammate access to a GTM container?](https://www.attriato.com/resources/google-tag-manager/how-do-i-give-a-teammate-access-to-a-gtm-container)
+- [How do I configure GA4 event parameters in GTM?](https://www.attriato.com/resources/google-tag-manager/how-do-i-configure-ga4-event-parameters-in-gtm)
+- [How do I restore a previous container version?](https://www.attriato.com/resources/google-tag-manager/how-do-i-restore-a-previous-container-version)
+
+### Looker Studio
+- [How do I connect a data source to a report?](https://www.attriato.com/resources/looker-studio/how-do-i-connect-a-data-source-to-a-report)
+- [Why can't a teammate edit my report?](https://www.attriato.com/resources/looker-studio/why-can-t-a-teammate-edit-my-report)
+- [What is the difference between an embedded and reusable data source?](https://www.attriato.com/resources/looker-studio/what-is-the-difference-between-an-embedded-and-reusable-data-source)
+- [How do I create a calculated field?](https://www.attriato.com/resources/looker-studio/how-do-i-create-a-calculated-field)
+- [How can I combine data from two sources?](https://www.attriato.com/resources/looker-studio/how-can-i-combine-data-from-two-sources)
+- [How do I add a date range or filter control?](https://www.attriato.com/resources/looker-studio/how-do-i-add-a-date-range-or-filter-control)
+- [Why is my report showing stale or missing data?](https://www.attriato.com/resources/looker-studio/why-is-my-report-showing-stale-or-missing-data)
+- [How do I share or export a Looker Studio report?](https://www.attriato.com/resources/looker-studio/how-do-i-share-or-export-a-looker-studio-report)
+- [How do I copy a report template without changing the original?](https://www.attriato.com/resources/looker-studio/how-do-i-copy-a-report-template-without-changing-the-original)
+- [Which Google Analytics data can I use in Looker Studio?](https://www.attriato.com/resources/looker-studio/which-google-analytics-data-can-i-use-in-looker-studio)
+
 - [About](https://www.attriato.com/about)
 - [Contact](https://www.attriato.com/contact)
 - [Privacy Policy](https://www.attriato.com/privacy-policy)
