@@ -47,10 +47,14 @@ Daylight Time; GitHub may delay scheduled jobs.
 
 Add these repository Actions secrets before publishing:
 
-- `OPENAI_API_KEY` — OpenAI Responses API key with web search enabled.
+- `CLOUDFLARE_AI_API_TOKEN` — Cloudflare token with Workers AI Read and Edit permissions.
 - `CLOUDFLARE_API_TOKEN` — token allowed to deploy the Worker.
 - `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account that owns the Worker.
 
-`OPENAI_MODEL` is an optional repository variable; the default is
-`gpt-6.3-astra`. The workflow commits generated pages directly to the default
-branch, so GitHub Actions must have permission to write repository contents.
+`CLOUDFLARE_AI_MODEL` is an optional repository variable; the default is
+`@cf/meta/llama-3.3-70b-instruct-fp8-fast`. Workers AI includes 10,000 Neurons
+per day at no charge; exceeding that allocation requires a paid Workers plan.
+Generated guides may cite only URLs already present in the topic's reviewed
+source library, and the workflow checks each selected citation is reachable.
+The workflow commits generated pages directly to the default branch, so GitHub
+Actions must have permission to write repository contents.

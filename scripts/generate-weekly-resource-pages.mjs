@@ -8,19 +8,18 @@ import { findUniqueRelatedVideos } from "./youtube-video-search.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE_URL = "https://www.attriato.com";
-const MODEL = process.env.OPENAI_MODEL || "gpt-6.3-astra";
+const MODEL =
+  process.env.CLOUDFLARE_AI_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const SOURCE_RULES = {
   ga4: {
     google: (url) =>
       url.hostname === "support.google.com" && url.pathname.startsWith("/analytics/"),
     thirdParty: ["analyticsmania.com", "simoahava.com"],
-    searchDomains: ["support.google.com", "analyticsmania.com", "simoahava.com"],
   },
   "google-tag-manager": {
     google: (url) =>
       url.hostname === "support.google.com" && url.pathname.startsWith("/tagmanager/"),
     thirdParty: ["analyticsmania.com", "simoahava.com"],
-    searchDomains: ["support.google.com", "analyticsmania.com", "simoahava.com"],
   },
   "looker-studio": {
     google: (url) =>
@@ -28,7 +27,6 @@ const SOURCE_RULES = {
         url.pathname.startsWith("/data-studio")) ||
       (url.hostname === "support.google.com" && url.pathname.startsWith("/looker-studio/")),
     thirdParty: ["analyticsmania.com"],
-    searchDomains: ["docs.cloud.google.com", "support.google.com", "analyticsmania.com"],
   },
 };
 
@@ -105,7 +103,7 @@ function setOutputs(values) {
 
 function hasPublishingSecrets() {
   const missing = [
-    "OPENAI_API_KEY",
+    "CLOUDFLARE_AI_API_TOKEN",
     "CLOUDFLARE_API_TOKEN",
     "CLOUDFLARE_ACCOUNT_ID",
   ].filter((name) => !process.env[name]);
@@ -235,77 +233,103 @@ export function validateArticle(topic, article, existingSlugs) {
   };
 }
 
-async function generateArticle(topic, existingQuestions) {
-  const response = await fetch("https://api.openai.com/v1/responses", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: MODEL,
-      tools: [{ type: "web_search", filters: { allowed_domains: SOURCE_RULES[topic.id].searchDomains } }],
-      tool_choice: "required",
-      input: [
-        {
-          role: "system",
-          content:
-            "Research current public documentation with web search and write one original, accurate, practical support article. Return only the supplied JSON schema. Cite pages you actually checked. Include at least one official Google source and one independent source on the topic. Use careful, non-promotional language; distinguish recommendations from product behavior; do not copy source wording. Do not use Top 10/top ten wording or rank a list. Every step and check must be specific and useful.",
-        },
-        {
-          role: "user",
-          content: JSON.stringify({
-            task: `Create exactly one new ${topic.shortName} FAQ article for the Attriato support library.`,
-            topic: topic.name,
-            existingQuestions,
-            requirements: {
-              novelty:
-                "Choose a useful question not already covered by, or substantially overlapping, the existing questions.",
-              question: "Write one natural search-query question ending with a question mark.",
-              answer: "Give a concise direct answer.",
-              summary: "Write a unique search description between 80 and 160 characters.",
-              overview: "Explain the underlying behavior and the context a reader needs.",
-              steps: "Provide at least four ordered, actionable steps.",
-              checks: "Provide at least two troubleshooting, safety, or implementation checks.",
-              sources:
-                "Return 2-4 real, directly relevant HTTPS URLs: at least one official Google page and at least one independent article. Do not invent URLs; use the web search results.",
-            },
-          }),
-        },
-      ],
-      text: {
-        format: {
-          type: "json_schema",
-          name: "resource_support_article",
-          strict: true,
-          schema: ARTICLE_SCHEMA,
-        },
+async function generateWithCloudflareAi(topic, existingQuestions) {
+  const rules = SOURCE_RULES[topic.id];
+  const sourceLibrary = [
+    ...topic.questions.flatMap((question) => question.sources),
+    ...(topic.relatedSources || []),
+  ];
+  const approvedSources = [
+    ...new Map(
+      sourceLibrary
+        .map(([label, sourceUrl]) => {
+          const url = new URL(sourceUrl);
+          return expectedSourceKind(url, rules)
+            ? [url.href, { label, url: url.href }]
+            : null;
+        })
+        .filter(Boolean),
+    ).values(),
+  ];
+  const prompt = [
+    "You write accurate, original support articles for the Attriato analytics resource library.",
+    "Create exactly one useful new question for this topic that is not already covered or substantially overlapping the existing questions.",
+    "Return only a JSON object matching the supplied schema. Do not wrap it in Markdown.",
+    "Use only URLs from approvedSources for citations. Do not invent URLs. Include at least one official Google source and one independent source.",
+    "Use careful, non-promotional language, distinguish recommendations from product behavior, and do not use Top 10 or top ten wording or rank a list.",
+    "The question must end with a question mark and be 20-140 characters. The summary must be 80-160 characters. Provide at least four actionable steps and two useful checks.",
+    "If the approved sources do not support a useful new question, still choose the closest genuinely supported question; never fabricate a source.",
+    `JSON Schema: ${JSON.stringify(ARTICLE_SCHEMA)}`,
+    `Input: ${JSON.stringify({
+      topic: topic.name,
+      existingQuestions,
+      approvedSources,
+    })}`,
+  ].join("\n\n");
+  const response = await fetch(
+    `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(process.env.CLOUDFLARE_ACCOUNT_ID)}/ai/run/${MODEL}`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.CLOUDFLARE_AI_API_TOKEN}`,
+        "Content-Type": "application/json",
       },
-    }),
-    signal: AbortSignal.timeout(120_000),
-  });
+      body: JSON.stringify({
+        prompt,
+        response_format: {
+          type: "json_schema",
+          json_schema: {
+            name: "resource_support_article",
+            strict: true,
+            schema: ARTICLE_SCHEMA,
+          },
+        },
+        max_tokens: 4096,
+        temperature: 0.2,
+      }),
+      signal: AbortSignal.timeout(120_000),
+    },
+  );
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
+    const message = error.errors?.map(({ message: detail }) => detail).filter(Boolean).join("; ");
     throw new Error(
-      `OpenAI request failed (${response.status}): ${error.error?.message || "unknown API error"}`,
+      `Cloudflare Workers AI request failed (${response.status}): ${message || "unknown API error"}`,
     );
   }
 
   const result = await response.json();
-  const outputText = result.output
-    ?.flatMap((item) => item.content || [])
-    .find((item) => item.type === "output_text")?.text;
 
-  if (!outputText) {
-    throw new Error(`OpenAI returned no article text for ${topic.name}.`);
+  if (!result.success || typeof result.result?.response !== "string") {
+    const details = result.errors?.map(({ message }) => message).filter(Boolean).join("; ");
+    throw new Error(
+      `Cloudflare Workers AI returned no article response for ${topic.name}${details ? `: ${details}` : "."}`,
+    );
   }
 
-  const article = JSON.parse(outputText);
+  return result.result.response;
+}
+
+export async function generateArticle(topic, existingQuestions) {
+  const article = JSON.parse(await generateWithCloudflareAi(topic, existingQuestions));
   const existingSlugs = new Set(
     existingQuestions.map((question) => slugifyResourceQuestion(question)),
   );
   const validatedArticle = validateArticle(topic, article, existingSlugs);
+  const rules = SOURCE_RULES[topic.id];
+  const approvedUrls = new Set(
+    [
+      ...topic.questions.flatMap((question) => question.sources),
+      ...(topic.relatedSources || []),
+    ].map(([, sourceUrl]) => new URL(sourceUrl).href),
+  );
+
+  for (const [, sourceUrl] of validatedArticle.sources) {
+    if (!approvedUrls.has(sourceUrl) || !expectedSourceKind(new URL(sourceUrl), rules)) {
+      throw new Error(`${topic.name}: generated citation is not in the approved source library: ${sourceUrl}`);
+    }
+  }
 
   await Promise.all(validatedArticle.sources.map(([label, url]) => assertSourceIsReachable({ label, url })));
 
