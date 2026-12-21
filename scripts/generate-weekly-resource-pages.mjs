@@ -463,7 +463,7 @@ async function main() {
       throw new Error(`Found an incomplete weekly batch for ${week}; refusing to publish duplicates.`);
     }
 
-    const deploy = existingThisWeek.some((article) => !article.deployedAt);
+    const deploy = manualRun || existingThisWeek.some((article) => !article.deployedAt);
     if (deploy && !hasPublishingSecrets()) {
       setOutputs({ deploy: "false", generated: "false", week });
       return;
@@ -471,9 +471,11 @@ async function main() {
 
     setOutputs({ deploy: String(deploy), generated: "false", week });
     console.log(
-      deploy
-        ? `A complete ${week} batch already exists; retrying its deployment.`
-        : `The ${week} batch is already deployed; skipping.`,
+      manualRun && deploy
+        ? `Manual run requested; redeploying the existing ${week} batch.`
+        : deploy
+          ? `A complete ${week} batch already exists; retrying its deployment.`
+          : `The ${week} batch is already deployed; skipping.`,
     );
     return;
   }

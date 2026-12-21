@@ -44,7 +44,14 @@ export default function ResourceArticle({ topicId }) {
     );
   }
 
-  const sources = [...question.sources, ...(topic.relatedSources || [])];
+  const sources = [
+    ...new Map(
+      [...question.sources, ...(topic.relatedSources || [])].map(([label, url]) => [
+        url,
+        [label, url],
+      ]),
+    ).values(),
+  ];
 
   return (
     <>
