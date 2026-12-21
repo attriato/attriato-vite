@@ -43,7 +43,7 @@ const ARTICLE_SCHEMA = {
     "sources",
   ],
   properties: {
-    question: { type: "string", minLength: 20, maxLength: 140 },
+    question: { type: "string", minLength: 15, maxLength: 140 },
     answer: { type: "string" },
     summary: { type: "string" },
     overview: { type: "string" },
@@ -189,13 +189,13 @@ export function validateArticle(topic, article, existingSlugs) {
   const sourceKinds = sources.map(({ url }) => expectedSourceKind(url, rules));
 
   if (
-    question.length < 20 ||
+    question.length < 15 ||
     question.length > 140 ||
     !question.endsWith("?") ||
     /[\r\n\0]/.test(question)
   ) {
     throw new Error(
-      `${topic.name}: generated question is not a suitable FAQ title (${question.length} characters; it must be 20-140 characters and end with "?"): ${JSON.stringify(question)}`,
+      `${topic.name}: generated question is not a suitable FAQ title (${question.length} characters; it must be 15-140 characters and end with "?"): ${JSON.stringify(question)}`,
     );
   }
 
@@ -269,7 +269,7 @@ async function generateWithCloudflareAi(topic, existingQuestions, correction) {
     "Return only a JSON object matching the supplied schema. Do not wrap it in Markdown.",
     "Use only URLs from approvedSources for citations. Do not invent URLs. Include at least one official Google source and one independent source.",
     "Use careful, non-promotional language, distinguish recommendations from product behavior, and do not use Top 10 or top ten wording or rank a list.",
-    "The question must end with a question mark and be 20-140 characters. The summary must be 80-160 characters. Provide at least four actionable steps and two useful checks.",
+    "The question must end with a question mark and be 15-140 characters. The summary must be 80-160 characters. Provide at least four actionable steps and two useful checks.",
     "If the approved sources do not support a useful new question, still choose the closest genuinely supported question; never fabricate a source.",
     `JSON Schema: ${JSON.stringify(ARTICLE_SCHEMA)}`,
     `Input: ${JSON.stringify({
@@ -349,7 +349,7 @@ export async function generateArticle(topic, existingQuestions) {
         throw error;
       }
 
-      correction = `The previous response was rejected: ${error.message}. Return a corrected article that satisfies every schema and content requirement. Use a concise question between 20 and 120 characters, ending with a question mark.`;
+      correction = `The previous response was rejected: ${error.message}. Return a corrected article that satisfies every schema and content requirement. Use a concise question between 15 and 120 characters, ending with a question mark.`;
     }
   }
 
