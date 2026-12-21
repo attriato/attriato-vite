@@ -67,7 +67,7 @@ test("generates articles with Cloudflare AI and restricts citations to the appro
 
       return Response.json({
         success: true,
-        result: { response: JSON.stringify(article) },
+        result: { response: article },
       });
     }
 

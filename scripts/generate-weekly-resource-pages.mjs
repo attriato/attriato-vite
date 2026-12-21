@@ -310,15 +310,22 @@ async function generateWithCloudflareAi(topic, existingQuestions) {
   }
 
   const result = await response.json();
+  const articleResponse = result.result?.response;
 
-  if (!result.success || typeof result.result?.response !== "string") {
+  if (
+    !result.success ||
+    (typeof articleResponse !== "string" &&
+      (!articleResponse || typeof articleResponse !== "object" || Array.isArray(articleResponse)))
+  ) {
     const details = result.errors?.map(({ message }) => message).filter(Boolean).join("; ");
     throw new Error(
       `Cloudflare Workers AI returned no article response for ${topic.name}${details ? `: ${details}` : "."}`,
     );
   }
 
-  return result.result.response;
+  return typeof articleResponse === "string"
+    ? articleResponse
+    : JSON.stringify(articleResponse);
 }
 
 export async function generateArticle(topic, existingQuestions) {
