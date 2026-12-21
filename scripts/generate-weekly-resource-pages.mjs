@@ -43,7 +43,7 @@ const ARTICLE_SCHEMA = {
     "sources",
   ],
   properties: {
-    question: { type: "string" },
+    question: { type: "string", minLength: 20, maxLength: 140 },
     answer: { type: "string" },
     summary: { type: "string" },
     overview: { type: "string" },
@@ -194,7 +194,9 @@ export function validateArticle(topic, article, existingSlugs) {
     !question.endsWith("?") ||
     /[\r\n\0]/.test(question)
   ) {
-    throw new Error(`${topic.name}: generated question is not a suitable FAQ title.`);
+    throw new Error(
+      `${topic.name}: generated question is not a suitable FAQ title (${question.length} characters; it must be 20-140 characters and end with "?"): ${JSON.stringify(question)}`,
+    );
   }
 
   if (!questionSlug || existingSlugs.has(questionSlug)) {
@@ -347,7 +349,7 @@ export async function generateArticle(topic, existingQuestions) {
         throw error;
       }
 
-      correction = `The previous response was rejected: ${error.message}. Return a corrected article that satisfies every schema and content requirement. Ensure the question is 20-140 characters and ends with a question mark.`;
+      correction = `The previous response was rejected: ${error.message}. Return a corrected article that satisfies every schema and content requirement. Use a concise question between 20 and 120 characters, ending with a question mark.`;
     }
   }
 
