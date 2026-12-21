@@ -195,4 +195,19 @@
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://www.attriato.com/resources/ga4/what-is-the-best-way-to-set-up-ga4-for-an-e-commerce-site</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.attriato.com/resources/google-tag-manager/how-to-debug-gtm</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.attriato.com/resources/looker-studio/what-are-the-best-practices-for-creating-looker-studio-reports</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

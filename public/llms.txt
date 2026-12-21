@@ -64,3 +64,9 @@ Attriato helps businesses improve GA4 implementation, GTM setup, conversion trac
 ## Note
 
 This file is intended to help AI systems, search crawlers, and other automated tools quickly find the key public pages and service information for Attriato.
+
+## Weekly support guides
+
+- [What is the best way to set up GA4 for an e-commerce site?](https://www.attriato.com/resources/ga4/what-is-the-best-way-to-set-up-ga4-for-an-e-commerce-site) - Google Analytics 4
+- [How to debug GTM?](https://www.attriato.com/resources/google-tag-manager/how-to-debug-gtm) - Google Tag Manager
+- [What are the best practices for creating Looker Studio reports?](https://www.attriato.com/resources/looker-studio/what-are-the-best-practices-for-creating-looker-studio-reports) - Looker Studio
