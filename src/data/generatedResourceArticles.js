@@ -43,7 +43,8 @@ export const GENERATED_RESOURCE_ARTICLES = [
         "creator": "Ecom Mastery",
         "channelUrl": "https://www.youtube.com/@EcomMasteryYT"
       }
-    ]
+    ],
+    "deployedAt": "2026-12-21T16:08:54.851Z"
   },
   {
     "topicId": "google-tag-manager",
@@ -98,7 +99,8 @@ export const GENERATED_RESOURCE_ARTICLES = [
         "creator": "digitalriya",
         "channelUrl": "https://www.youtube.com/@digitalriya"
       }
-    ]
+    ],
+    "deployedAt": "2026-12-21T16:08:54.851Z"
   },
   {
     "topicId": "looker-studio",
@@ -149,6 +151,7 @@ export const GENERATED_RESOURCE_ARTICLES = [
         "creator": "Adam Finer - Learn BI",
         "channelUrl": "https://www.youtube.com/@LearnBI"
       }
-    ]
+    ],
+    "deployedAt": "2026-12-21T16:08:54.851Z"
   }
 ];
