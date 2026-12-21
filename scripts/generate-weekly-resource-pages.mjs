@@ -44,13 +44,14 @@ const ARTICLE_SCHEMA = {
   ],
   properties: {
     question: { type: "string", minLength: 15, maxLength: 140 },
-    answer: { type: "string" },
-    summary: { type: "string" },
-    overview: { type: "string" },
-    steps: { type: "array", items: { type: "string" } },
-    checks: { type: "array", items: { type: "string" } },
+    answer: { type: "string", minLength: 20 },
+    summary: { type: "string", minLength: 80, maxLength: 160 },
+    overview: { type: "string", minLength: 20 },
+    steps: { type: "array", minItems: 4, items: { type: "string", minLength: 20 } },
+    checks: { type: "array", minItems: 2, items: { type: "string", minLength: 20 } },
     sources: {
       type: "array",
+      minItems: 2,
       items: {
         type: "object",
         additionalProperties: false,
@@ -210,13 +211,18 @@ export function validateArticle(topic, article, existingSlugs) {
     throw new Error(`${topic.name}: generated guide contains an incomplete section.`);
   }
 
-  if (
-    article.summary.length < 80 ||
-    article.summary.length > 160 ||
-    article.steps.length < 4 ||
-    article.checks.length < 2
-  ) {
-    throw new Error(`${topic.name}: generated guide does not meet the content requirements.`);
+  const contentIssues = [];
+  if (article.summary.length < 80 || article.summary.length > 160) {
+    contentIssues.push(`summary length is ${article.summary.length} (must be 80-160)`);
+  }
+  if (article.steps.length < 4) {
+    contentIssues.push(`only ${article.steps.length} steps (must be at least 4)`);
+  }
+  if (article.checks.length < 2) {
+    contentIssues.push(`only ${article.checks.length} checks (must be at least 2)`);
+  }
+  if (contentIssues.length > 0) {
+    throw new Error(`${topic.name}: generated guide does not meet content requirements: ${contentIssues.join("; ")}.`);
   }
 
   if (/\btop\s*(?:10|ten)\b/i.test(JSON.stringify(article))) {

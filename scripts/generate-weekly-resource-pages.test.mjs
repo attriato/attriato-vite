@@ -63,6 +63,8 @@ test("generates articles with Cloudflare AI and restricts citations to the appro
       assert.ok(request.prompt.includes(googleSource));
       assert.ok(request.prompt.includes(thirdPartySource));
       assert.equal(request.response_format.type, "json_schema");
+      assert.equal(request.response_format.json_schema.schema.properties.summary.minLength, 80);
+      assert.equal(request.response_format.json_schema.schema.properties.steps.minItems, 4);
       assert.equal(request.max_tokens, 4096);
       if (aiRequests === 2) {
         assert.ok(request.prompt.includes("The previous response was rejected"));
