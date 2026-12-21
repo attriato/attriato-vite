@@ -1,7 +1,21 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { RESOURCE_TOPICS } from "../src/data/resourceTopics.js";
-import { generateArticle } from "./generate-weekly-resource-pages.mjs";
+import {
+  generateArticle,
+  getMostRecentCentralSunday,
+} from "./generate-weekly-resource-pages.mjs";
+
+test("manual publishing batches against the most recent Central Sunday", () => {
+  assert.equal(
+    getMostRecentCentralSunday(new Date("2026-12-21T15:00:00Z")),
+    "2026-12-20",
+  );
+  assert.equal(
+    getMostRecentCentralSunday(new Date("2026-12-20T18:00:00Z")),
+    "2026-12-20",
+  );
+});
 
 test("generates articles with Cloudflare AI and restricts citations to the approved source library", async () => {
   const originalFetch = globalThis.fetch;

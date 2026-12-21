@@ -4,6 +4,7 @@ on:
   # Probe both UTC hours that can correspond to 8pm Sunday in America/Chicago.
   schedule:
     - cron: "*/15 1-2 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: write

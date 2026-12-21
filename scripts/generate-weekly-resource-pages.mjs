@@ -88,6 +88,16 @@ export function isCentralPublishWindow(date) {
   return parts.weekday === "Sun" && parts.hour === 20;
 }
 
+export function getMostRecentCentralSunday(date) {
+  const { weekday, date: centralDate } = getCentralTimeParts(date);
+  const daysSinceSunday = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(weekday);
+  const [year, month, day] = centralDate.split("-").map(Number);
+
+  return new Date(Date.UTC(year, month - 1, day - daysSinceSunday))
+    .toISOString()
+    .slice(0, 10);
+}
+
 function setOutputs(values) {
   if (!process.env.GITHUB_OUTPUT) {
     return;
@@ -400,12 +410,18 @@ function updateLlmsIndex(articles) {
 
 async function main() {
   const now = new Date();
-  const { weekday, hour, date: week } = getCentralTimeParts(now);
+  const { weekday, hour, date: today } = getCentralTimeParts(now);
+  const manualRun = process.env.GITHUB_EVENT_NAME === "workflow_dispatch";
+  const week = manualRun ? getMostRecentCentralSunday(now) : today;
 
-  if (weekday !== "Sun" || hour !== 20) {
+  if (!manualRun && (weekday !== "Sun" || hour !== 20)) {
     setOutputs({ deploy: "false", generated: "false", week });
     console.log("Outside the Sunday 8pm America/Chicago publishing window; skipping.");
     return;
+  }
+
+  if (manualRun) {
+    console.log(`Manual publish requested; using ${week} as the Central Time batch date.`);
   }
 
   const existingThisWeek = GENERATED_RESOURCE_ARTICLES.filter((article) => article.week === week);
