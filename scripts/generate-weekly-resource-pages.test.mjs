@@ -2,9 +2,20 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { RESOURCE_TOPICS } from "../src/data/resourceTopics.js";
 import {
+  legacySlugifyResourceQuestion,
+  slugifyResourceQuestion,
+} from "../src/data/resourceArticles.js";
+import {
   generateArticle,
   getMostRecentCentralSunday,
 } from "./generate-weekly-resource-pages.mjs";
+
+test("resource slugs omit apostrophes and retain compatibility with legacy slugs", () => {
+  const question = "Why isn't my tag firing?";
+
+  assert.equal(slugifyResourceQuestion(question), "why-isnt-my-tag-firing");
+  assert.equal(legacySlugifyResourceQuestion(question), "why-isn-t-my-tag-firing");
+});
 
 test("manual publishing batches against the most recent Central Sunday", () => {
   assert.equal(

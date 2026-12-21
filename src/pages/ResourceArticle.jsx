@@ -1,5 +1,9 @@
-import { Link, useParams } from "react-router-dom";
-import { RESOURCE_ARTICLE_CONTENT, slugifyResourceQuestion } from "../data/resourceArticles.js";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import {
+  legacySlugifyResourceQuestion,
+  RESOURCE_ARTICLE_CONTENT,
+  slugifyResourceQuestion,
+} from "../data/resourceArticles.js";
 import { RESOURCE_TOPICS } from "../data/resourceTopics.js";
 
 function ResourceLink({ href, children }) {
@@ -13,9 +17,12 @@ function ResourceLink({ href, children }) {
 
 export default function ResourceArticle({ topicId }) {
   const { questionSlug } = useParams();
+  const { hash, search } = useLocation();
   const topic = RESOURCE_TOPICS.find((item) => item.id === topicId);
   const question = topic?.questions.find(
-    (item) => slugifyResourceQuestion(item.question) === questionSlug,
+    (item) =>
+      slugifyResourceQuestion(item.question) === questionSlug ||
+      legacySlugifyResourceQuestion(item.question) === questionSlug,
   );
 
   if (!topic || !question) {
@@ -27,6 +34,16 @@ export default function ResourceArticle({ topicId }) {
           <Link to="/resources">Browse all analytics resources</Link>
         </div>
       </section>
+    );
+  }
+
+  const canonicalSlug = slugifyResourceQuestion(question.question);
+  if (questionSlug !== canonicalSlug) {
+    return (
+      <Navigate
+        to={{ pathname: `${topic.path}/${canonicalSlug}`, search, hash }}
+        replace
+      />
     );
   }
 

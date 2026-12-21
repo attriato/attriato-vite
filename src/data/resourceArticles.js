@@ -3,6 +3,14 @@ import { GENERATED_RESOURCE_ARTICLES } from "./generatedResourceArticles.js";
 export function slugifyResourceQuestion(question) {
   return question
     .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+export function legacySlugifyResourceQuestion(question) {
+  return question
+    .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 }
