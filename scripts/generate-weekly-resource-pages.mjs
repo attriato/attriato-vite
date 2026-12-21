@@ -243,7 +243,7 @@ export function validateArticle(topic, article, existingSlugs) {
   };
 }
 
-async function generateWithCloudflareAi(topic, existingQuestions) {
+async function generateWithCloudflareAi(topic, existingQuestions, correction) {
   const rules = SOURCE_RULES[topic.id];
   const sourceLibrary = [
     ...topic.questions.flatMap((question) => question.sources),
@@ -275,6 +275,7 @@ async function generateWithCloudflareAi(topic, existingQuestions) {
       existingQuestions,
       approvedSources,
     })}`,
+    correction,
   ].join("\n\n");
   const response = await fetch(
     `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(process.env.CLOUDFLARE_ACCOUNT_ID)}/ai/run/${MODEL}`,
@@ -329,11 +330,27 @@ async function generateWithCloudflareAi(topic, existingQuestions) {
 }
 
 export async function generateArticle(topic, existingQuestions) {
-  const article = JSON.parse(await generateWithCloudflareAi(topic, existingQuestions));
   const existingSlugs = new Set(
     existingQuestions.map((question) => slugifyResourceQuestion(question)),
   );
-  const validatedArticle = validateArticle(topic, article, existingSlugs);
+  let validatedArticle;
+  let correction = "";
+
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const response = await generateWithCloudflareAi(topic, existingQuestions, correction);
+
+    try {
+      validatedArticle = validateArticle(topic, JSON.parse(response), existingSlugs);
+      break;
+    } catch (error) {
+      if (attempt === 1 || !(error instanceof Error)) {
+        throw error;
+      }
+
+      correction = `The previous response was rejected: ${error.message}. Return a corrected article that satisfies every schema and content requirement. Ensure the question is 20-140 characters and ends with a question mark.`;
+    }
+  }
+
   const rules = SOURCE_RULES[topic.id];
   const approvedUrls = new Set(
     [

@@ -64,10 +64,18 @@ test("generates articles with Cloudflare AI and restricts citations to the appro
       assert.ok(request.prompt.includes(thirdPartySource));
       assert.equal(request.response_format.type, "json_schema");
       assert.equal(request.max_tokens, 4096);
+      if (aiRequests === 2) {
+        assert.ok(request.prompt.includes("The previous response was rejected"));
+      }
 
       return Response.json({
         success: true,
-        result: { response: article },
+        result: {
+          response:
+            aiRequests === 1
+              ? { ...article, question: "How do I test a GA4 custom event" }
+              : article,
+        },
       });
     }
 
@@ -85,7 +93,7 @@ test("generates articles with Cloudflare AI and restricts citations to the appro
     assert.equal(generated.question, article.question);
     assert.equal(generated.sources[0][1], googleSource);
     assert.equal(generated.sources[1][1], thirdPartySource);
-    assert.equal(aiRequests, 1);
+    assert.equal(aiRequests, 2);
   } finally {
     globalThis.fetch = originalFetch;
     if (originalApiToken === undefined) {
