@@ -199,7 +199,8 @@ export const GENERATED_RESOURCE_ARTICLES = [
         "creator": "Masters Academy Encyclopedias",
         "channelUrl": "https://www.youtube.com/@MastersAcademyEncyclopedias"
       }
-    ]
+    ],
+    "deployedAt": "2026-12-28T02:34:31.678Z"
   },
   {
     "topicId": "google-tag-manager",
@@ -248,7 +249,8 @@ export const GENERATED_RESOURCE_ARTICLES = [
         "creator": "MeasureSchool",
         "channelUrl": "https://www.youtube.com/@MeasureSchool"
       }
-    ]
+    ],
+    "deployedAt": "2026-12-28T02:34:31.678Z"
   },
   {
     "topicId": "looker-studio",
@@ -292,6 +294,7 @@ export const GENERATED_RESOURCE_ARTICLES = [
         "creator": "Growth Learner",
         "channelUrl": "https://www.youtube.com/@GrowthLearner"
       }
-    ]
+    ],
+    "deployedAt": "2026-12-28T02:34:31.678Z"
   }
 ];
