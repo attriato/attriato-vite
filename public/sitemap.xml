@@ -210,4 +210,19 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://www.attriato.com/resources/ga4/how-do-i-set-up-ga4-for-a-single-page-application</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.attriato.com/resources/google-tag-manager/what-is-the-best-way-to-debug-a-tag-in-google-tag-manager</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.attriato.com/resources/looker-studio/how-do-i-create-a-reusable-data-source</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

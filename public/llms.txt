@@ -70,3 +70,6 @@ This file is intended to help AI systems, search crawlers, and other automated t
 - [What is the best way to set up GA4 for an e-commerce site?](https://www.attriato.com/resources/ga4/what-is-the-best-way-to-set-up-ga4-for-an-e-commerce-site) - Google Analytics 4
 - [How to debug GTM?](https://www.attriato.com/resources/google-tag-manager/how-to-debug-gtm) - Google Tag Manager
 - [What are the best practices for creating Looker Studio reports?](https://www.attriato.com/resources/looker-studio/what-are-the-best-practices-for-creating-looker-studio-reports) - Looker Studio
+- [How do I set up GA4 for a single-page application?](https://www.attriato.com/resources/ga4/how-do-i-set-up-ga4-for-a-single-page-application) - Google Analytics 4
+- [What is the best way to debug a tag in Google Tag Manager?](https://www.attriato.com/resources/google-tag-manager/what-is-the-best-way-to-debug-a-tag-in-google-tag-manager) - Google Tag Manager
+- [How do I create a reusable data source?](https://www.attriato.com/resources/looker-studio/how-do-i-create-a-reusable-data-source) - Looker Studio
